@@ -2,7 +2,7 @@ name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
           npm test --if-present
           npm run build
 
-  # 2. Build the image and push it to GHCR (only on push to main)
+  # 2. Build the image and push it to GHCR (only on push to master)
   build:
     needs: ci
     if: github.event_name == 'push'
