@@ -74,11 +74,14 @@ export class ChatService {
 
     const conversation = await this.conversationRepository.getConversationById(message.conversation_id);
 
-    if (!conversation) {
+    if (
+      !conversation ||
+      (conversation.user1_id !== userId && conversation.user2_id !== userId)
+    ) {
       throw new ForbiddenException('Access denied');
     }
 
-    await this.messageRepository.markMessageAsSeen(messageId, userId);
+    await this.messageRepository.markMessageAsSeen(messageId);
     
     return message;
   }
@@ -95,6 +98,10 @@ export class ChatService {
     
     if (!conversation) {
       throw new NotFoundException('Conversation not found');
+    }
+
+    if (conversation.user1_id !== userId && conversation.user2_id !== userId) {
+      throw new ForbiddenException('Access denied');
     }
 
     return await this.messageRepository.getMessagesByConversationId(conversationId);

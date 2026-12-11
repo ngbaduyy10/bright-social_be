@@ -41,7 +41,7 @@ export class NotificationGateway implements OnGatewayConnection, OnGatewayDiscon
       client.join(`user:${payload.id}`);
       
       console.log(`User ${payload.id} connected to notifications`);
-    } catch (error) {
+    } catch {
       client.disconnect();
     }
   }

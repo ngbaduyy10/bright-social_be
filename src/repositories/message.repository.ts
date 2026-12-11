@@ -22,7 +22,7 @@ export class MessageRepository extends Repository<MessageEntity> {
       .execute();
   }
 
-  async markMessageAsSeen(messageId: string, userId: string) {
+  async markMessageAsSeen(messageId: string) {
     await this.update(
       { id: messageId },
       {

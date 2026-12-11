@@ -40,7 +40,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       client.join(`user:${payload.id}`);
       
       console.log(`User ${payload.id} connected to chat`);
-    } catch (error) {
+    } catch {
       client.disconnect();
     }
   }
